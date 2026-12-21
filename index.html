@@ -54,6 +54,8 @@ header {
 .hero {
   max-width:900px;
   animation:appear 1.2s ease;
+  padding:2rem 1rem;
+  text-align:center;
 }
 
 .hero small {
@@ -238,8 +240,6 @@ section {
   max-width:1250px;
   margin:auto;
 }
-
-/* Второй раздел — особое оформление */
 
 .tasks-section {
   position:relative;
@@ -449,6 +449,34 @@ footer {
   .hero p {font-size:17px}
   .card img {height:190px}
 }
+
+.feedback {
+  max-width:450px;
+  margin:30px auto;
+  padding:25px;
+  border-radius:15px;
+  background:#e8f5e9;
+  font-family:Arial,sans-serif;
+}
+
+.feedback input,
+.feedback textarea {
+  width:100%;
+  padding:10px;
+  margin:8px 0 15px;
+  box-sizing:border-box;
+  border:1px solid #8ab99a;
+  border-radius:8px;
+}
+
+.feedback button {
+  padding:12px 20px;
+  background:#2e7d32;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
 </style>
 </head>
 
@@ -514,7 +542,6 @@ footer {
 
 <div class="soft"><div>
 <section id="tasks" class="tasks-section">
-
   <div class="tasks-label">НАПРАВЛЕНИЯ И ИССЛЕДОВАНИЯ</div>
 
   <h2 class="section-title">02. Основные задачи геоэкологии</h2>
@@ -527,7 +554,6 @@ footer {
   <button class="stop" onclick="stopSpeech()">■ Остановить</button>
 
   <div class="task-grid">
-
     <div class="task-card">
       <div class="task-number">01</div>
       <h3>Исследование</h3>
@@ -557,13 +583,11 @@ footer {
       <h3>Защита</h3>
       <p>Разработка мер по сохранению природных ресурсов и экосистем.</p>
     </div>
-
   </div>
 
   <div class="fact">
     🌱 <b>Главная цель:</b> сохранить природное равновесие и обеспечить безопасную окружающую среду для людей.
   </div>
-
 </section>
 </div></div>
 
@@ -652,7 +676,7 @@ footer {
   </div>
 
   <div class="fact">
-     <b>Интересный факт:</b> Казахстан закрыл Семипалатинский ядерный испытательный полигон 29 августа 1991 года.
+    <b>Интересный факт:</b> Казахстан закрыл Семипалатинский ядерный испытательный полигон 29 августа 1991 года.
   </div>
 </section>
 </div></div>
@@ -700,9 +724,7 @@ footer {
   <h2 class="section-title">06. Проверим знания!</h2>
   <p class="subtitle">Викторина по геоэкологии.</p>
 
-  <div class="quiz-intro">
-  
-  </div>
+  <div class="quiz-intro"></div>
 
   <button class="speak" onclick="speak('Переходим к проверке знаний. В викторине семь вопросов. Внимательно прочитай каждый вопрос и выбери один правильный ответ.')">🔊 Озвучить задание</button>
   <button class="stop" onclick="stopSpeech()">■ Остановить</button>
@@ -770,10 +792,27 @@ footer {
   <p>Геоэкология | География | 10 класс</p>
 </footer>
 
+<section class="feedback">
+  <h2>Обратная связь</h2>
+  <p>Оставьте своё мнение о геоэкологии.</p>
+
+  <form>
+    <label>Ваше имя:</label>
+    <input type="text" placeholder="Введите имя" required>
+
+    <label>Ваш Email:</label>
+    <input type="email" placeholder="Введите Email" required>
+
+    <label>Ваше сообщение:</label>
+    <textarea placeholder="Напишите сообщение" required></textarea>
+
+    <button type="submit">Отправить</button>
+  </form>
+</section>
+
 <button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">↑</button>
 
 <script>
-
 // =================================
 // ГОЛОС ДМИТРИЯ
 // =================================
@@ -791,7 +830,6 @@ function loadVoices() {
     v.lang.toLowerCase().startsWith('ru')
   );
 
-  // Ищем именно Дмитрия, если голос доступен.
   dmitryVoice =
     russian.find(v => /dmitri|dmitry|дмитрий/i.test(v.name)) ||
     russian.find(v => /google/i.test(v.name)) ||
@@ -892,7 +930,6 @@ function checkQuiz() {
     block:'center'
   });
 }
-
 </script>
 
 </body>

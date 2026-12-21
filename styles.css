@@ -44,3 +44,8 @@ h1 {
   font-weight: bold;
   font-size: 1.5rem;
 }
+
+@media (min-width: 600px) {
+  .hero  { padding: 4rem 2rem; text-align: left; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
