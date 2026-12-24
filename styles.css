@@ -49,3 +49,14 @@ h1 {
   .hero  { padding: 4rem 2rem; text-align: left; }
   .cards { grid-template-columns: repeat(3, 1fr); }
 }
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 32px !important; /* Если все еще обрезается, сделай 26px */
+    word-wrap: break-word;
+  }
+  
+  body, html {
+    overflow-x: hidden; /* Убирает горизонтальную прокрутку */
+  }
+}

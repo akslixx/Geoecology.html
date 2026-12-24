@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#315c46">
 <title>Геоэкология | Природа и будущее</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
@@ -31,11 +32,24 @@
   scroll-behavior:smooth;
 }
 
+html {
+  overflow-x:hidden;
+  scroll-padding-top:90px;
+}
+
 body {
   background:var(--white);
   color:var(--dark);
   font-family:'Montserrat',sans-serif;
   font-size:17px;
+  line-height:1.7;
+  overflow-x:hidden;
+  width:100%;
+}
+
+img {
+  max-width:100%;
+  display:block;
 }
 
 header {
@@ -47,11 +61,12 @@ header {
   padding:45px 20px;
   color:white;
   background:
-  linear-gradient(rgba(17,44,32,.60),rgba(17,44,32,.68)),
-  url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1800') center/cover;
+    linear-gradient(rgba(17,44,32,.60),rgba(17,44,32,.68)),
+    url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1800') center/cover;
 }
 
 .hero {
+  width:100%;
   max-width:900px;
   animation:appear 1.2s ease;
   padding:2rem 1rem;
@@ -69,6 +84,7 @@ header {
   font-size:clamp(55px,9vw,100px);
   margin:30px 0;
   letter-spacing:3px;
+  line-height:1.2;
 }
 
 .hero p {
@@ -105,6 +121,11 @@ nav {
   padding:20px 10px;
   text-align:center;
   box-shadow:0 3px 15px #00000010;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px 12px;
 }
 
 nav a {
@@ -125,6 +146,7 @@ section {
   padding:95px 8%;
   max-width:1450px;
   margin:auto;
+  width:100%;
 }
 
 .section-title {
@@ -132,6 +154,7 @@ section {
   font-size:clamp(37px,5vw,53px);
   color:var(--green);
   margin-bottom:20px;
+  line-height:1.3;
 }
 
 .subtitle {
@@ -178,11 +201,14 @@ section {
   color:white;
 }
 
+/* КАРТОЧКИ */
+
 .cards {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
   gap:25px;
   margin-top:35px;
+  width:100%;
 }
 
 .card {
@@ -192,6 +218,7 @@ section {
   box-shadow:0 5px 25px #243b3110;
   transition:.35s;
   border:1px solid #e9eee6;
+  min-width:0;
 }
 
 .card:hover {
@@ -214,6 +241,7 @@ section {
   font-size:30px;
   color:var(--green);
   margin-bottom:14px;
+  line-height:1.3;
 }
 
 .card p {
@@ -224,6 +252,7 @@ section {
 .soft {
   background:linear-gradient(135deg,#edf3e9,#e5eee3);
   max-width:none;
+  width:100%;
 }
 
 .soft>div {
@@ -234,12 +263,15 @@ section {
 .blue {
   background:linear-gradient(135deg,#e6f0ef,#e4eff5);
   max-width:none;
+  width:100%;
 }
 
 .blue>div {
   max-width:1250px;
   margin:auto;
 }
+
+/* ЗАДАЧИ */
 
 .tasks-section {
   position:relative;
@@ -335,6 +367,8 @@ section {
   font-size:18px;
 }
 
+/* ВИКТОРИНА */
+
 .quiz-intro {
   background:#e6f0ef;
   border-radius:17px;
@@ -351,6 +385,7 @@ section {
   margin:23px 0;
   box-shadow:0 5px 25px #0000000c;
   border:1px solid #e8eee6;
+  min-width:0;
 }
 
 .quiz-box h3 {
@@ -358,6 +393,7 @@ section {
   color:#315c46;
   margin-bottom:20px;
   font-size:27px;
+  line-height:1.4;
 }
 
 .option {
@@ -407,6 +443,8 @@ section {
   line-height:1.9;
 }
 
+/* ПОДВАЛ */
+
 footer {
   background:linear-gradient(135deg,#243b31,#315c46);
   color:white;
@@ -414,6 +452,13 @@ footer {
   padding:55px 20px;
   line-height:2;
 }
+
+footer h2 {
+  font-size:clamp(25px,5vw,36px);
+  line-height:1.4;
+}
+
+/* КНОПКА НАВЕРХ */
 
 .top {
   position:fixed;
@@ -437,26 +482,38 @@ footer {
   background:var(--emerald);
 }
 
+/* АНИМАЦИЯ */
+
 @keyframes appear {
-  from {opacity:0;transform:translateY(25px)}
-  to {opacity:1;transform:translateY(0)}
+  from {
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
-@media(max-width:600px) {
-  section {padding:60px 6%}
-  nav a {font-size:11px;margin:4px 7px}
-  header {min-height:500px}
-  .hero p {font-size:17px}
-  .card img {height:190px}
-}
+/* ОБРАТНАЯ СВЯЗЬ */
 
 .feedback {
   max-width:450px;
+  width:90%;
   margin:30px auto;
   padding:25px;
   border-radius:15px;
   background:#e8f5e9;
   font-family:Arial,sans-serif;
+}
+
+.feedback h2 {
+  color:#315c46;
+  margin-bottom:10px;
+}
+
+.feedback p {
+  margin-bottom:15px;
 }
 
 .feedback input,
@@ -467,6 +524,13 @@ footer {
   box-sizing:border-box;
   border:1px solid #8ab99a;
   border-radius:8px;
+  font:inherit;
+  font-size:15px;
+}
+
+.feedback textarea {
+  min-height:110px;
+  resize:vertical;
 }
 
 .feedback button {
@@ -476,6 +540,260 @@ footer {
   border:none;
   border-radius:8px;
   cursor:pointer;
+  font-size:15px;
+}
+
+/* МОБИЛЬНЫЕ УСТРОЙСТВА */
+
+@media (max-width:599px) {
+
+  body {
+    font-size:15px;
+  }
+
+  header {
+    min-height:500px;
+    padding:35px 15px;
+  }
+
+  .hero {
+    padding:2rem 0.5rem;
+  }
+
+  .hero small {
+    font-size:11px;
+    letter-spacing:3px;
+  }
+
+  .hero h1 {
+    font-size:clamp(38px,12vw,55px);
+    margin:22px 0;
+    letter-spacing:1px;
+  }
+
+  .hero p {
+    font-size:16px;
+    line-height:1.8;
+  }
+
+  .hero button {
+    padding:14px 25px;
+    font-size:14px;
+  }
+
+  nav {
+    padding:10px 5px;
+    gap:2px 7px;
+  }
+
+  nav a {
+    font-size:10px;
+    margin:2px;
+    padding:5px 3px;
+  }
+
+  section {
+    padding:55px 6%;
+  }
+
+  .section-title {
+    font-size:32px;
+    margin-bottom:15px;
+  }
+
+  .subtitle {
+    font-size:16px;
+    line-height:1.7;
+  }
+
+  .content {
+    font-size:16px;
+    line-height:1.8;
+  }
+
+  .speak,.stop {
+    padding:12px 15px;
+    font-size:13px;
+    margin:5px 4px 15px 0;
+  }
+
+  .cards {
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .card img {
+    height:190px;
+  }
+
+  .card-body {
+    padding:20px;
+  }
+
+  .card h3 {
+    font-size:27px;
+  }
+
+  .card p {
+    font-size:15px;
+  }
+
+  .tasks-label {
+    font-size:11px;
+    letter-spacing:1px;
+    padding:8px 13px;
+  }
+
+  .tasks-description {
+    font-size:22px;
+  }
+
+  .task-grid {
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .task-card {
+    padding:22px;
+    min-height:auto;
+  }
+
+  .task-card h3 {
+    font-size:25px;
+  }
+
+  .task-card p {
+    font-size:14px;
+  }
+
+  .fact {
+    padding:20px;
+    font-size:15px;
+  }
+
+  .quiz-intro {
+    padding:18px;
+    font-size:15px;
+  }
+
+  .quiz-box {
+    padding:19px;
+    margin:18px 0;
+  }
+
+  .quiz-box h3 {
+    font-size:23px;
+  }
+
+  .option {
+    padding:12px;
+    font-size:14px;
+  }
+
+  .check {
+    padding:14px 23px;
+    font-size:14px;
+    max-width:100%;
+  }
+
+  #result {
+    font-size:17px;
+  }
+
+  footer {
+    padding:40px 15px;
+    font-size:14px;
+  }
+
+  .top {
+    width:45px;
+    height:45px;
+    right:15px;
+    bottom:15px;
+    font-size:22px;
+  }
+
+  .feedback {
+    padding:20px;
+  }
+}
+
+/* ПЛАНШЕТЫ */
+
+@media (min-width:600px) and (max-width:899px) {
+
+  section {
+    padding:70px 6%;
+  }
+
+  .cards {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .task-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .hero h1 {
+    font-size:65px;
+  }
+
+  nav a {
+    font-size:12px;
+    margin:4px 7px;
+  }
+}
+
+/* КОМПЬЮТЕРЫ */
+
+@media (min-width:900px) {
+
+  .cards {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .task-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+/* БОЛЬШИЕ ЭКРАНЫ */
+
+@media (min-width:1200px) {
+
+  .task-grid {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+}
+
+/* УЗКИЕ ТЕЛЕФОНЫ */
+
+@media (max-width:360px) {
+
+  .hero h1 {
+    font-size:35px;
+  }
+
+  nav a {
+    font-size:9px;
+  }
+
+  .section-title {
+    font-size:27px;
+  }
+
+  .speak,.stop {
+    font-size:12px;
+    padding:10px 12px;
+  }
+
+  .quiz-box {
+    padding:14px;
+  }
+ 
+  @media (min-width: 600px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
 }
 </style>
 </head>
@@ -515,7 +833,8 @@ footer {
 
   <div class="cards">
     <div class="card">
-      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700" alt="Горы и озеро">
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700" alt="Горы и озеро"> 
+       <loading="lazy">
       <div class="card-body">
         <h3>Природа</h3>
         <p>Изучение природных компонентов и их взаимосвязи.</p>
@@ -524,6 +843,7 @@ footer {
 
     <div class="card">
       <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700" alt="Море">
+       <loading="lazy">
       <div class="card-body">
         <h3>Вода</h3>
         <p>Исследование состояния рек, озёр, морей и океанов.</p>
@@ -532,6 +852,7 @@ footer {
 
     <div class="card">
       <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700" alt="Лес">
+       loading="lazy">
       <div class="card-body">
         <h3>Экосистемы</h3>
         <p>Изучение влияния человека на живую природу.</p>
@@ -541,6 +862,7 @@ footer {
 </section>
 
 <div class="soft"><div>
+<div>
 <section id="tasks" class="tasks-section">
   <div class="tasks-label">НАПРАВЛЕНИЯ И ИССЛЕДОВАНИЯ</div>
 
@@ -590,6 +912,7 @@ footer {
   </div>
 </section>
 </div></div>
+</div>
 
 <section id="problems">
   <h2 class="section-title">03. Главные геоэкологические проблемы</h2>
@@ -601,6 +924,7 @@ footer {
   <div class="cards">
     <div class="card">
       <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=700" alt="Загрязнение воздуха">
+       loading="lazy">
       <div class="card-body">
         <h3>Загрязнение воздуха</h3>
         <p>Выбросы заводов, автомобилей и других источников ухудшают качество воздуха.</p>
@@ -609,6 +933,7 @@ footer {
 
     <div class="card">
       <img src="https://images.unsplash.com/photo-1439405326854-014607f694d7?w=700" alt="Вода">
+       loading="lazy">
       <div class="card-body">
         <h3>Загрязнение воды</h3>
         <p>Мусор, сточные воды и химические вещества загрязняют водоёмы.</p>
@@ -617,6 +942,7 @@ footer {
 
     <div class="card">
       <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Леса">
+       loading="lazy">
       <div class="card-body">
         <h3>Вырубка лесов</h3>
         <p>Уничтожение лесов приводит к сокращению мест обитания животных.</p>
@@ -625,6 +951,7 @@ footer {
 
     <div class="card">
       <img src="https://images.unsplash.com/photo-1476231682828-37e571bc172f?w=700" alt="Земля">
+       <loading="lazy">
       <div class="card-body">
         <h3>Опустынивание</h3>
         <p>Ухудшение состояния земель и уменьшение их плодородия.</p>
@@ -633,7 +960,8 @@ footer {
   </div>
 </section>
 
-<div class="blue"><div>
+<div class="blue"><div></div>
+<div>
 <section id="kazakhstan">
   <h2 class="section-title">04. Геоэкологические проблемы Казахстана</h2>
   <p class="subtitle">Экологические проблемы нашей страны.</p>
@@ -643,7 +971,8 @@ footer {
 
   <div class="cards">
     <div class="card">
-      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Пустынный ландшафт">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Пустынный ландшафт"
+       loading="lazy">
       <div class="card-body">
         <h3>Аральское море</h3>
         <p>Высыхание моря из-за чрезмерного использования речной воды для орошения. Это привело к экологическим и социальным проблемам.</p>
@@ -652,6 +981,7 @@ footer {
 
     <div class="card">
       <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700" alt="Морская вода">
+       <loading="lazy">
       <div class="card-body">
         <h3>Каспийское море</h3>
         <p>Среди проблем — загрязнение нефтепродуктами, изменение уровня воды и угроза животному миру.</p>
@@ -659,7 +989,8 @@ footer {
     </div>
 
     <div class="card">
-      <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=700" alt="Промышленность">
+      <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=700" alt="Промышленность"
+       loading="lazy">
       <div class="card-body">
         <h3>Промышленные города</h3>
         <p>Выбросы предприятий и транспорта ухудшают качество атмосферного воздуха.</p>
@@ -667,7 +998,8 @@ footer {
     </div>
 
     <div class="card">
-      <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Природа">
+      <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Природа"
+       loading="lazy">
       <div class="card-body">
         <h3>Семипалатинский полигон</h3>
         <p>Ядерные испытания прошлого привели к радиоактивному загрязнению территории.</p>
@@ -679,7 +1011,7 @@ footer {
     <b>Интересный факт:</b> Казахстан закрыл Семипалатинский ядерный испытательный полигон 29 августа 1991 года.
   </div>
 </section>
-</div></div>
+
 
 <section id="solutions">
   <h2 class="section-title">05. Как решить экологические проблемы?</h2>
@@ -691,6 +1023,7 @@ footer {
   <div class="cards">
     <div class="card">
       <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700" alt="Переработка">
+       <loading="lazy">
       <div class="card-body">
         <h3>♻️ Переработка</h3>
         <p>Сортировать отходы и повторно использовать материалы.</p>
@@ -699,6 +1032,7 @@ footer {
 
     <div class="card">
       <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=700" alt="Зелёная энергия">
+       <loading="lazy">
       <div class="card-body">
         <h3>☀️ Чистая энергия</h3>
         <p>Использовать солнечную и ветровую энергию.</p>
@@ -707,6 +1041,7 @@ footer {
 
     <div class="card">
       <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=700" alt="Растения">
+       <loading="lazy">
       <div class="card-body">
         <h3>🌳 Озеленение</h3>
         <p>Сажать деревья и сохранять природные территории.</p>
@@ -720,11 +1055,14 @@ footer {
 </section>
 
 <div class="soft"><div>
+<div>
 <section id="quiz">
   <h2 class="section-title">06. Проверим знания!</h2>
   <p class="subtitle">Викторина по геоэкологии.</p>
 
   <div class="quiz-intro"></div>
+    Проверь свои знания! Внимательно прочитай каждый вопрос и выбери один правильный ответ.
+  </div>
 
   <button class="speak" onclick="speak('Переходим к проверке знаний. В викторине семь вопросов. Внимательно прочитай каждый вопрос и выбери один правильный ответ.')">🔊 Озвучить задание</button>
   <button class="stop" onclick="stopSpeech()">■ Остановить</button>
@@ -783,6 +1121,7 @@ footer {
   <p id="result"></p>
 </section>
 </div></div>
+</div>
 
 <footer>
   <h2 style="font-family:'Playfair Display',serif;font-size:36px;">
@@ -797,6 +1136,7 @@ footer {
   <p>Оставьте своё мнение о геоэкологии.</p>
 
   <form>
+   onsubmit="event.preventDefault(); alert('Спасибо за ваш отзыв!'); this.reset();">
     <label>Ваше имя:</label>
     <input type="text" placeholder="Введите имя" required>
 
@@ -871,10 +1211,10 @@ function speak(text) {
 function stopSpeech() {
   if (synth) synth.cancel();
 }
+// =============================
+//==============================
 
-// =================================
-// ВИКТОРИНА
-// =================================
+// ВИКТОРИНА====================
 
 function checkQuiz() {
   const answers = {
